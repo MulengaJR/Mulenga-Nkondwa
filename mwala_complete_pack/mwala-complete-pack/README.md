@@ -1,7 +1,6 @@
 # MWALA: concept construction brand (portfolio piece)
 
-**Concept project, not a real company.** Made by Mulenga Nkondwa (Vantage Digital Solutions) with AI assistance (Claude), directed and approved by him.
-
+**Concept project, not a real company.** Made by Mulenga Nkondwa (Vantage Digital Solutions)
 - All names, prices, people, projects and testimonials are fictional.
 - Illustrations are drawings, not photos of real work.
 - The name MWALA has not been checked for availability.
