@@ -315,6 +315,41 @@ details.orig .shots{margin-top:16px}
 .toolgrid b{font:700 15px/1.2 Inter,sans-serif}
 .toolgrid span{font-size:.8rem;color:var(--muted);line-height:1.3}
 .nbp{margin:0 0 4px}
+
+/* ---- motion (round 1) ---- */
+.mq{overflow:hidden;margin-top:8px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.mq-track{display:flex;gap:16px;width:max-content;padding:6px 0 14px;animation:mq-go var(--mq-t,45s) linear infinite}
+.mq.rev .mq-track{animation-direction:reverse}
+.mq:hover .mq-track,.mq:focus-within .mq-track,.mq.paused .mq-track{animation-play-state:paused}
+@keyframes mq-go{to{transform:translateX(calc(-50% - 8px))}}
+.mq-i{flex:none;background:var(--white);border-radius:22px;box-shadow:0 10px 28px rgba(17,17,17,.07);display:flex;align-items:center;justify-content:center}
+.mq-clients .mq-i{width:230px;height:140px;padding:20px}
+.mq-clients img{max-width:100%;max-height:92px;width:auto;height:auto;object-fit:contain;filter:grayscale(1);opacity:.78;transition:filter .25s,opacity .25s,transform .25s}
+.mq-clients .mq-i.wide img{max-height:56px}
+.mq-clients .mq-i:hover img{filter:none;opacity:1;transform:scale(1.06)}
+.mq-tool{width:190px;padding:20px 12px 16px;text-align:center;flex-direction:column;gap:10px}
+.mq-tool .ico{height:72px;display:flex;align-items:center}
+.mq-tool img{height:72px;width:auto;max-width:90px;object-fit:contain;border-radius:16px;transition:transform .25s}
+.mq-tool:hover img{transform:translateY(-4px) scale(1.06)}
+.mq-tool b{font:700 15px/1.2 Inter,sans-serif}
+.mq-tool span:not(.ico){font-size:.8rem;color:var(--muted);line-height:1.3}
+.mq-ai{width:200px;height:96px;gap:12px;padding:0 18px;font-weight:700}
+.mq-ai img{height:40px;width:auto;object-fit:contain}.mq-ai.wide img{height:30px}
+.mq-tools+.mq-tools,.mq-tools+h3{margin-top:12px}
+@media (prefers-reduced-motion:reduce){.mq{-webkit-mask-image:none;mask-image:none}.mq-track{animation:none;width:auto;flex-wrap:wrap;justify-content:center}.mq-track [aria-hidden="true"]{display:none}}
+/* reveals */
+.js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
+.js-rv .rv.in{opacity:1;transform:none}
+.idx-grid.pop .ic:not([hidden]){animation:pop .38s ease both;animation-delay:calc(var(--i,0)*28ms)}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}.idx-grid.pop .ic{animation:none}}
+/* audit button */
+.audit-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font:700 15px/1 Inter,sans-serif;padding:15px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(74,71,245,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
+.audit-fab.show{opacity:1;transform:none;pointer-events:auto}
+.audit-fab:hover{background:#3a37d6}.audit-fab:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.audit-fab svg{width:18px;height:18px;flex:none}
+@media (max-width:520px){.audit-fab{right:12px;padding:13px 16px;font-size:14px}}
+@media print{.audit-fab{display:none}}
 </style>
 </head>
 <body>
@@ -400,15 +435,7 @@ details.orig .shots{margin-top:16px}
 <section class="block" id="clients" aria-labelledby="clientsH">
   <div class="wrap">
     <h2 id="clientsH" class="eyebrow blue" style="margin-bottom:22px">Companies I've worked with</h2>
-    <ul class="logos">
-      <li><img src="assets/img/clients/absa.png" alt="Absa" loading="lazy"></li>
-      <li><img src="assets/img/clients/studio88.png" alt="Studio 88: style on the move" loading="lazy"></li>
-      <li><img src="assets/img/clients/umoyo.png" alt="Umoyo Natural Health" loading="lazy"></li>
-      <li><img src="assets/img/clients/pedros.png" alt="Pedros Flame Grilled Chicken" loading="lazy"></li>
-      <li><img src="assets/img/clients/tecno.png" alt="Tecno" loading="lazy"></li>
-      <li class="wide"><img src="assets/img/clients/shoprite.png" alt="Shoprite" loading="lazy"></li>
-      <li class="wide"><img src="assets/img/clients/tradekings.png" alt="Trade Kings Zambia" loading="lazy"></li>
-    </ul>
+    <div class="mq mq-clients" role="group" aria-label="Companies I have worked with"><div class="mq-track"><li class="mq-i"><img src="assets/img/clients/absa.png" alt="Absa"></li><li class="mq-i"><img src="assets/img/clients/studio88.png" alt="Studio 88: style on the move"></li><li class="mq-i"><img src="assets/img/clients/umoyo.png" alt="Umoyo Natural Health"></li><li class="mq-i"><img src="assets/img/clients/pedros.png" alt="Pedros Flame Grilled Chicken"></li><li class="mq-i"><img src="assets/img/clients/tecno.png" alt="Tecno"></li><li class="mq-i wide"><img src="assets/img/clients/shoprite.png" alt="Shoprite"></li><li class="mq-i wide"><img src="assets/img/clients/tradekings.png" alt="Trade Kings Zambia"></li><li aria-hidden="true" class="mq-i"><img src="assets/img/clients/absa.png" alt=""></li><li aria-hidden="true" class="mq-i"><img src="assets/img/clients/studio88.png" alt=""></li><li aria-hidden="true" class="mq-i"><img src="assets/img/clients/umoyo.png" alt=""></li><li aria-hidden="true" class="mq-i"><img src="assets/img/clients/pedros.png" alt=""></li><li aria-hidden="true" class="mq-i"><img src="assets/img/clients/tecno.png" alt=""></li><li aria-hidden="true" class="mq-i wide"><img src="assets/img/clients/shoprite.png" alt=""></li><li aria-hidden="true" class="mq-i wide"><img src="assets/img/clients/tradekings.png" alt=""></li></div></div>
   </div>
 </section>
 
@@ -983,21 +1010,9 @@ details.orig .shots{margin-top:16px}
 <section class="block">
   <div class="wrap">
     <h3 class="sub" style="margin-top:0">Design and video</h3>
-    <ul class="toolgrid">
-      <li><span class="ico"><img src="assets/img/tools/figma.png" alt="" aria-hidden="true" width="48" height="72"></span><b>Figma</b><span>UI/UX and app screens</span></li>
-      <li><span class="ico"><img src="assets/img/tools/canva.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Canva</b><span>Social posts and layouts</span></li>
-      <li><span class="ico"><img src="assets/img/tools/photoshop.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Photoshop</b><span>Photo and graphics</span></li>
-      <li><span class="ico"><img src="assets/img/tools/illustrator.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Illustrator</b><span>Logos and vector</span></li>
-      <li><span class="ico"><img src="assets/img/tools/premiere.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Premiere Pro</b><span>Video editing</span></li>
-      <li><span class="ico"><img src="assets/img/tools/capcut.png" alt="" aria-hidden="true" width="72" height="72"></span><b>CapCut</b><span>Reels and short video</span></li>
-    </ul>
+    <div class="mq mq-tools rev" role="group" aria-label="Design and video tools"><div class="mq-track"><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/figma.png" alt="" aria-hidden="true" width="48" height="72"></span><b>Figma</b><span>UI/UX and app screens</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/canva.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Canva</b><span>Social posts and layouts</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/photoshop.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Photoshop</b><span>Photo and graphics</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/illustrator.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Illustrator</b><span>Logos and vector</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/premiere.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Premiere Pro</b><span>Video editing</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/capcut.png" alt="" aria-hidden="true" width="72" height="72"></span><b>CapCut</b><span>Reels and short video</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/figma.png" alt="" aria-hidden="true" width="48" height="72"></span><b>Figma</b><span>UI/UX and app screens</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/canva.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Canva</b><span>Social posts and layouts</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/photoshop.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Photoshop</b><span>Photo and graphics</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/illustrator.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Illustrator</b><span>Logos and vector</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/premiere.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Premiere Pro</b><span>Video editing</span></li><li class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/capcut.png" alt="" aria-hidden="true" width="72" height="72"></span><b>CapCut</b><span>Reels and short video</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/figma.png" alt="" aria-hidden="true" width="48" height="72"></span><b>Figma</b><span>UI/UX and app screens</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/canva.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Canva</b><span>Social posts and layouts</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/photoshop.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Photoshop</b><span>Photo and graphics</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/illustrator.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Illustrator</b><span>Logos and vector</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/premiere.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Premiere Pro</b><span>Video editing</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/capcut.png" alt="" aria-hidden="true" width="72" height="72"></span><b>CapCut</b><span>Reels and short video</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/figma.png" alt="" aria-hidden="true" width="48" height="72"></span><b>Figma</b><span>UI/UX and app screens</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/canva.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Canva</b><span>Social posts and layouts</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/photoshop.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Photoshop</b><span>Photo and graphics</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/illustrator.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Illustrator</b><span>Logos and vector</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/premiere.png" alt="" aria-hidden="true" width="72" height="72"></span><b>Premiere Pro</b><span>Video editing</span></li><li aria-hidden="true" class="mq-i mq-tool"><span class="ico"><img src="assets/img/tools/capcut.png" alt="" aria-hidden="true" width="72" height="72"></span><b>CapCut</b><span>Reels and short video</span></li></div></div>
     <h3 class="sub">AI tools</h3>
-    <ul class="tools">
-      <li><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li>
-      <li><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li>
-      <li class="wide"><img src="assets/img/logos/gemini.png" alt="Gemini"></li>
-      <li><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li>
-    </ul>
+    <div class="mq mq-tools" role="group" aria-label="AI tools"><div class="mq-track"><li class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt="Gemini"></li><li class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li><li class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt="Gemini"></li><li class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li><li class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt="Gemini"></li><li class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li aria-hidden="true" class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt=""></li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li aria-hidden="true" class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt=""></li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/chatgpt.png" alt="" aria-hidden="true">ChatGPT</li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/claude.png" alt="" aria-hidden="true">Claude</li><li aria-hidden="true" class="mq-i mq-ai wide"><img src="assets/img/logos/gemini.png" alt=""></li><li aria-hidden="true" class="mq-i mq-ai"><img src="assets/img/logos/glyph.png" alt="" aria-hidden="true">Grok</li></div></div>
     <p class="note">Logos belong to their owners. The concept brands above were built with Claude; where I drew the logo myself, it says so.</p>
   </div>
 </section>
@@ -1055,6 +1070,51 @@ details.orig .shots{margin-top:16px}
   }
   chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-f'));});
   apply('all');
+})();
+</script>
+<a class="audit-fab" id="auditFab" href="https://wa.me/260776920371?text=Hi%20Mulenga%2C%20I%20saw%20your%20portfolio.%20I%27d%20like%20an%20online%20presence%20audit%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Book an audit</a>
+<script>
+(function(){
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var io='IntersectionObserver' in window;
+  /* audit button */
+  var fab=document.getElementById('auditFab'),contact=document.getElementById('contact');
+  function fabCheck(){var y=window.scrollY||0,nearEnd=contact&&contact.getBoundingClientRect().top<innerHeight*.6;fab.classList.toggle('show',y>500&&!nearEnd)}
+  addEventListener('scroll',fabCheck,{passive:true});fabCheck();
+  /* marquee: pause on touch */
+  Array.prototype.forEach.call(document.querySelectorAll('.mq'),function(m){
+    var t;m.addEventListener('touchstart',function(){m.classList.add('paused');clearTimeout(t);t=setTimeout(function(){m.classList.remove('paused')},4000)},{passive:true});
+    var n=m.querySelectorAll('.mq-i').length/2;m.style.setProperty('--mq-t',Math.max(30,n*4.2)+'s');
+  });
+  if(rm||!io)return;
+  /* scroll reveals */
+  document.documentElement.classList.add('js-rv');
+  var sel='.grid3>*,.tile,.leads,.pill,.cb figure,.cw-fig,.browser,.row2>*,.row3>*,.posts>*,.vid,.demo,.sub';
+  var els=document.querySelectorAll(sel),seen=new WeakMap();
+  var ro=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');ro.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  Array.prototype.forEach.call(els,function(el){
+    if(el.closest('.idx-grid')||el.closest('.mq'))return;
+    var p=el.parentNode,i=seen.get(p)||0;seen.set(p,i+1);
+    el.style.setProperty('--d',Math.min(i,5)*70+'ms');el.classList.add('rv');ro.observe(el);
+  });
+  /* count-up */
+  var cs=document.querySelectorAll('.card .big,.tile .v,.leads .big b,.pill .num');
+  function nodes(el){var w=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),a=[],n;while(n=w.nextNode())if(/\d/.test(n.nodeValue))a.push({n:n,t:n.nodeValue});return a}
+  function run(el,list){
+    var t0=null,D=1100;
+    function f(ts){if(!t0)t0=ts;var p=Math.min(1,(ts-t0)/D),e=1-Math.pow(1-p,3);
+      list.forEach(function(o){o.n.nodeValue=o.t.replace(/\d[\d,]*(\.\d+)?/g,function(m){var raw=parseFloat(m.replace(/,/g,'')),dec=(m.split('.')[1]||'').length,v=raw*e;var s=v.toFixed(dec);if(m.indexOf(',')>-1)s=Number(s).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec});return s})});
+      if(p<1)requestAnimationFrame(f);else list.forEach(function(o){o.n.nodeValue=o.t});}
+    requestAnimationFrame(f);
+  }
+  var co=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){co.unobserve(e.target);run(e.target,e.target._cl)}})},{threshold:.6});
+  Array.prototype.forEach.call(cs,function(el){var l=nodes(el);if(!l.length)return;el._cl=l;co.observe(el)});
+  /* filter pop */
+  var chips=document.getElementById('idxChips'),grid=document.getElementById('idxGrid');
+  if(chips&&grid)chips.addEventListener('click',function(){
+    var k=0;Array.prototype.forEach.call(grid.children,function(c){if(!c.hidden)c.style.setProperty('--i',k++)});
+    grid.classList.remove('pop');void grid.offsetWidth;grid.classList.add('pop');
+  });
 })();
 </script>
 </body>
