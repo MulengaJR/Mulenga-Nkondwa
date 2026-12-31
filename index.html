@@ -11,6 +11,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234A47F5'/%3E%3Ctext x='32' y='46' font-size='40' font-family='Arial Black,sans-serif' fill='%23F3EBDD' text-anchor='middle'%3EM%3C/text%3E%3C/svg%3E">
 <style>
 @font-face{font-family:Anton;src:url(assets/fonts/anton-latin-400-normal.woff2) format('woff2');font-display:swap}
+@font-face{font-family:Bagel;src:url(assets/fonts/bagel-fat-one-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Inter;font-weight:400;src:url(assets/fonts/inter-latin-400-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Inter;font-weight:500;src:url(assets/fonts/inter-latin-500-normal.woff2) format('woff2');font-display:swap}
 @font-face{font-family:Inter;font-weight:700;src:url(assets/fonts/inter-latin-700-normal.woff2) format('woff2');font-display:swap}
@@ -58,6 +59,30 @@ ul,ol{padding:0;list-style:none}
 .portrait img{position:relative;z-index:1;width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 22px 54px rgba(17,17,17,.22)}
 .portrait .tag{position:absolute;z-index:2;left:-2%;bottom:9%;background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:999px;font:700 12px/1 Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 8px 24px rgba(17,17,17,.18)}
 @media (max-width:860px){.hero-grid{grid-template-columns:1fr}.hero{padding-top:28px}.hero-text{padding-bottom:36px}.portrait{max-width:360px;justify-self:center;margin-top:8px}}
+
+/* hero glass word + micro details */
+.hero{position:relative;padding-bottom:120px}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 0 0.07 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.glass-wrap{position:relative;display:inline-block;margin:2px 0 4px;line-height:1}
+.glass{position:relative;display:inline-block;font:400 clamp(3.2rem,9vw,6.6rem)/1 Bagel,Anton,sans-serif;letter-spacing:.01em;color:transparent;
+ background:linear-gradient(172deg,#C9C8FF 0%,#8F8CFF 22%,#4A47F5 52%,#3532D8 78%,#5C59FF 100%);-webkit-background-clip:text;background-clip:text;
+ -webkit-text-stroke:2px rgba(60,57,230,.95);paint-order:stroke fill;filter:drop-shadow(0 16px 12px rgba(74,71,245,.28)) drop-shadow(0 2px 0 rgba(255,255,255,.7))}
+.glass::before,.glass::after{content:attr(data-t);position:absolute;left:0;top:0;pointer-events:none;color:transparent;-webkit-background-clip:text;background-clip:text}
+.glass::before{background:linear-gradient(112deg,transparent 12%,rgba(255,255,255,.95) 17%,rgba(255,255,255,.1) 24%,transparent 30%,transparent 58%,rgba(255,255,255,.75) 62%,transparent 69%);-webkit-background-clip:text;background-clip:text;-webkit-text-stroke:0}
+.glass::after{-webkit-text-stroke:0;background:radial-gradient(ellipse 60% 30% at 50% 8%,rgba(255,255,255,.85),transparent 70%),radial-gradient(ellipse 80% 25% at 40% 96%,rgba(160,200,255,.7),transparent 70%);-webkit-background-clip:text;background-clip:text}
+.glass-ghost{position:absolute;left:0;top:-.42em;font:400 clamp(3.2rem,9vw,6.6rem)/1 Bagel,Anton,sans-serif;color:var(--blue);opacity:.16;filter:blur(7px);transform:scaleY(.8);pointer-events:none;user-select:none}
+.glass-26{position:absolute;right:-2.9rem;top:-.5rem;font:400 clamp(1rem,2.6vw,1.9rem)/1 Bagel,sans-serif;color:#fff;background:var(--blue);border-radius:999px;padding:.28em .5em;box-shadow:inset 0 2px 4px rgba(255,255,255,.55),0 6px 14px rgba(74,71,245,.35);transform:rotate(8deg)}
+.glass-wrap{font-size:inherit}
+.mt{position:absolute;z-index:3;font:500 11.5px/1.45 Inter,sans-serif;color:var(--ink)}
+.mt b{font-weight:700}
+.mt.tl{left:24px;top:16px;font:800 15px/.95 Inter,sans-serif;letter-spacing:.02em}
+.mt.tr{right:24px;top:16px;text-align:right;max-width:210px}
+.mt.bl{left:24px;bottom:34px}
+.mt.bl .big{display:block;font:800 15px/1.1 Inter,sans-serif;margin-top:10px}
+.mt.br{right:24px;bottom:34px;text-align:right}
+.mt.mid{right:24px;top:46%;text-align:right;max-width:170px;display:none}
+@media (min-width:1180px){.mt.tl{left:calc(50% - 560px + 24px)}.mt.tr{right:calc(50% - 560px + 24px)}.mt.bl{left:calc(50% - 560px + 24px)}.mt.br{right:calc(50% - 560px + 24px)}}
+@media (max-width:860px){.mt.tl,.mt.tr,.mt.br{display:none}.hero{padding-bottom:96px}.glass-26{right:-1.6rem}}
 dialog#introDlg{border:0;padding:0;background:transparent;max-width:min(92vw,400px);width:100%;overflow:visible}
 dialog#introDlg::backdrop{background:rgba(17,17,17,.72)}
 dialog#introDlg video{width:100%;max-height:86vh;border-radius:22px;background:var(--ink);display:block}
@@ -371,9 +396,11 @@ details.orig .shots{margin-top:16px}
 </nav>
 
 <header class="hero" id="top">
+  <p class="mt tl" aria-hidden="true">20<br>26</p>
+  <p class="mt tr">Good marketing is paying attention, out loud.<br><b style="display:block;margin-top:8px">Mulenga Nkondwa</b></p>
   <div class="wrap hero-grid">
     <div class="hero-text">
-      <p class="eyebrow blue">Portfolio 26</p>
+      <h2 class="glass-wrap" aria-label="Portfolio 26" style="font-size:1rem"><span class="glass-ghost" aria-hidden="true">Portfolio</span><span class="glass" data-t="Portfolio" aria-hidden="true">Portfolio</span><span class="glass-26" aria-hidden="true">26</span></h2>
       <h1 class="display name">Mulenga<br>Nkondwa</h1>
       <p class="role">Digital Marketing, Content &amp; Design</p>
       <p class="pitch">I plan, make and report on daily content for Zambian businesses, and I design the brand around it: logos, print, apps and websites.</p>
@@ -386,6 +413,8 @@ details.orig .shots{margin-top:16px}
       <span class="tag">Lusaka · Zambia</span>
     </figure>
   </div>
+  <p class="mt bl">For the businesses of Zambia,<br>and the ones about to be found.<b class="big">Content, Design<br>&amp; Brand Concepts</b></p>
+  <p class="mt br">designed by Mulenga Nkondwa<br>Vantage Digital Solutions<br>Lusaka, Zambia · 2026</p>
 </header>
 <dialog id="introDlg" aria-label="Introduction video">
   <button class="close" type="button" aria-label="Close video">&times;</button>
