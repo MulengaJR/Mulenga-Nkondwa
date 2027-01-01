@@ -301,7 +301,7 @@ details.orig .shots{margin-top:16px}
 /* work carousel */
 .idx-car{margin-top:14px;--cw:clamp(250px,33vw,440px)}
 .idx-grid{position:relative;display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
-  padding:34px calc(50% - var(--cw)/2) 44px;perspective:1300px;outline:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+  padding:34px calc(50% - var(--cw)/2) 44px;outline:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
 .idx-grid::-webkit-scrollbar{display:none}
 .idx-grid.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
 .idx-grid.drag a{pointer-events:none}
@@ -1112,7 +1112,7 @@ details.orig .shots{margin-top:16px}
       if(a<bd){bd=a;best=i}
       if(rm){c.style.transform='';c.style.opacity='';return}
       var s=1-Math.min(a,1.6)*.11,ry=Math.max(-1,Math.min(1,d))*-15,z=-Math.min(a,1.6)*110;
-      c.style.transform='translateZ('+z.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) scale('+s.toFixed(3)+')';
+      c.style.transform='perspective(1100px) translateZ('+z.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) scale('+s.toFixed(3)+')';
       c.style.opacity=(1-Math.min(a,1.5)*.38).toFixed(3);
     });
     cs.forEach(function(c,i){c.classList.toggle('on',i===best)});
