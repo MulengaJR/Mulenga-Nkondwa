@@ -83,7 +83,7 @@ ul,ol{padding:0;list-style:none}
 .mt.mid{right:24px;top:46%;text-align:right;max-width:170px;display:none}
 @media (min-width:1180px){.mt.tl{left:calc(50% - 560px + 24px)}.mt.tr{right:calc(50% - 560px + 24px)}.mt.bl{left:calc(50% - 560px + 24px)}.mt.br{right:calc(50% - 560px + 24px)}}
 @media (max-width:860px){.mt.tl,.mt.tr,.mt.br{display:none}.hero{padding-bottom:96px}.glass-26{right:-1.6rem}}
-dialog#introDlg{border:0;padding:0;background:transparent;max-width:min(92vw,400px);width:100%;overflow:visible}
+dialog#introDlg{border:0;padding:0;background:transparent;max-width:min(94vw,1100px);width:100%;overflow:visible}
 dialog#introDlg::backdrop{background:rgba(17,17,17,.72)}
 dialog#introDlg video{width:100%;max-height:86vh;border-radius:22px;background:var(--ink);display:block}
 dialog#introDlg .close{position:absolute;right:-6px;top:-46px;background:var(--cream);color:var(--ink);border:0;border-radius:999px;width:38px;height:38px;font:700 20px/1 Inter,sans-serif;cursor:pointer}
@@ -298,9 +298,36 @@ details.orig .shots{margin-top:16px}
 .idx-chips button[aria-pressed=true]{background:var(--ink);color:var(--cream);box-shadow:none}
 .idx-chips button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 #idxCount{font-size:.85rem;color:var(--muted);margin-left:auto}
-.idx-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:22px}
-@media (max-width:980px){.idx-grid{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:700px){.idx-grid{grid-template-columns:repeat(2,1fr);gap:12px}}
+/* work carousel */
+.idx-car{margin-top:14px;--cw:clamp(250px,33vw,440px)}
+.idx-grid{position:relative;display:flex;gap:22px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain;
+  padding:34px calc(50% - var(--cw)/2) 44px;perspective:1300px;outline:none;cursor:grab;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 9%,#000 91%,transparent 100%)}
+.idx-grid::-webkit-scrollbar{display:none}
+.idx-grid.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.idx-grid.drag a{pointer-events:none}
+.idx-grid:focus-visible{box-shadow:inset 0 0 0 3px var(--blue)}
+.idx-grid .ic{flex:0 0 var(--cw);scroll-snap-align:center;scroll-snap-stop:always;will-change:transform,opacity;-webkit-user-drag:none;transition:box-shadow .25s}
+.idx-grid .ic img{-webkit-user-drag:none;user-select:none}
+.idx-grid .ic:hover{transform:none}
+.idx-grid .ic .th{display:block;aspect-ratio:16/10;width:100%}
+.idx-grid .ic .tx{padding:16px 18px 18px}
+.idx-grid .ic .tx b{font-size:17px}
+.idx-grid .ic .tx span{font-size:.88rem}
+.idx-grid .ic.on{box-shadow:0 26px 56px rgba(74,71,245,.22),0 8px 20px rgba(17,17,17,.12)}
+.idx-ctl{display:flex;align-items:center;gap:16px;max-width:560px;margin:0 auto;padding:0 16px}
+.idx-ctl button{flex:0 0 auto;width:52px;height:52px;border-radius:50%;border:0;cursor:pointer;background:var(--ink);color:var(--cream);display:grid;place-items:center;transition:background .2s,transform .15s,opacity .2s}
+.idx-ctl button:hover{background:var(--blue)}
+.idx-ctl button:active{transform:scale(.94)}
+.idx-ctl button:disabled{opacity:.25;cursor:default;background:var(--ink)}
+.idx-ctl button:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.idx-ctl svg{width:22px;height:22px}
+.idx-prog{flex:1;display:grid;gap:8px;min-width:0}
+.idx-prog .bar{height:4px;border-radius:4px;background:rgba(17,17,17,.12);overflow:hidden}
+.idx-prog .bar i{display:block;height:100%;width:0;background:var(--blue);border-radius:4px;transition:width .2s}
+.idx-prog .num{font:700 12px/1 Inter,sans-serif;letter-spacing:.16em;color:var(--muted);text-align:center}
+.idx-hint{text-align:center;font-size:.82rem;color:var(--muted);margin:14px 0 0}
+@media (max-width:700px){.idx-car{--cw:74vw}.idx-grid{gap:14px}.idx-ctl button{width:46px;height:46px}.idx-hint{display:none}}
+@media (prefers-reduced-motion:reduce){.idx-grid{scroll-behavior:auto}}
 .ic{display:block;text-decoration:none;background:var(--white);border-radius:18px;overflow:hidden;box-shadow:0 10px 28px rgba(17,17,17,.08);transition:transform .15s}
 .ic:hover{transform:translateY(-3px)}
 .ic:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
@@ -365,8 +392,8 @@ details.orig .shots{margin-top:16px}
 /* reveals */
 .js-rv .rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;transition-delay:var(--d,0s)}
 .js-rv .rv.in{opacity:1;transform:none}
-.idx-grid.pop .ic:not([hidden]){animation:pop .38s ease both;animation-delay:calc(var(--i,0)*28ms)}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.idx-grid.pop{animation:idxfade .45s ease both}
+@keyframes idxfade{from{opacity:0;transform:translateX(26px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.js-rv .rv{opacity:1;transform:none;transition:none}.idx-grid.pop .ic{animation:none}}
 /* audit button */
 .audit-fab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:30;display:inline-flex;align-items:center;gap:10px;background:var(--blue);color:#fff;text-decoration:none;font:700 15px/1 Inter,sans-serif;padding:15px 20px;border-radius:999px;box-shadow:0 12px 30px rgba(74,71,245,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:opacity .3s,transform .3s}
@@ -418,7 +445,7 @@ details.orig .shots{margin-top:16px}
 </header>
 <dialog id="introDlg" aria-label="Introduction video">
   <button class="close" type="button" aria-label="Close video">&times;</button>
-  <video controls playsinline preload="none" poster="assets/img/poster-intro.jpg" aria-label="Introduction video by Mulenga Nkondwa, with captions"><source src="assets/video/intro.mp4" type="video/mp4"></video>
+  <video controls playsinline preload="none" poster="assets/img/poster-intro.jpg" aria-label="Introduction video: Mulenga Nkondwa, digital marketing, content and design, with on-screen text and music"><source src="assets/video/intro.mp4" type="video/mp4"></video>
 </dialog>
 
 <section class="block alt" aria-labelledby="start">
@@ -471,7 +498,7 @@ details.orig .shots{margin-top:16px}
 <section class="block" id="work" aria-labelledby="workH" style="padding-bottom:20px">
   <div class="wrap">
     <h2 id="workH" class="eyebrow blue" style="margin-bottom:8px">All work, by type</h2>
-    <p class="lead" style="margin-bottom:6px">Pick a type to see every piece across every brand. Tap a card to jump to its full story.</p>
+    <p class="lead" style="margin-bottom:6px">Pick a type, then swipe, drag or use the arrows to move through every piece, one at a time. Tap the centre card to jump to its full story.</p>
     <p class="note" style="margin-top:0">Labels: <b>Client</b> is paid or real client work. <b>My design</b> and <b>My studio</b> are my own logos and brand. <b>Concept</b> is a fictional brand, made as a portfolio project.</p>
   </div>
 </section>
@@ -491,7 +518,7 @@ details.orig .shots{margin-top:16px}
   </div>
 </div>
 <section class="block" style="padding-top:8px">
-  <div class="wrap"><div class="idx-grid" id="idxGrid">
+  <div class="idx-car"><div class="idx-grid" id="idxGrid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Portfolio pieces. Use the left and right arrow keys to move between them.">
 <a class="ic" data-t="identity" href="#lotus"><span class="th"><img src="assets/img/lotus/study.webp" alt="Lotus: Streetwear logo" loading="lazy"></span><span class="tx"><i>My design</i><b>Lotus</b><span>Streetwear logo</span></span></a>
 <a class="ic" data-t="identity" href="#brand"><span class="th"><img src="assets/img/citywatch/logo-slate.webp" alt="City Watch Technology: Logo redesign" loading="lazy"></span><span class="tx"><i>Concept</i><b>City Watch Technology</b><span>Logo redesign</span></span></a>
 <a class="ic" data-t="identity" href="#kudu"><span class="th"><img src="assets/img/kudu/logo.webp" alt="Kudu Coffee: Logo & brand guide" loading="lazy"></span><span class="tx"><i>Concept</i><b>Kudu Coffee</b><span>Logo & brand guide</span></span></a>
@@ -520,14 +547,21 @@ details.orig .shots{margin-top:16px}
 <a class="ic cv" data-t="web" href="#mwala"><span class="th"><img src="assets/img/mwala/web.webp" alt="MWALA: Lead-gen landing page" loading="lazy"></span><span class="tx"><i>Concept</i><b>MWALA</b><span>Lead-gen landing page</span></span></a>
 <a class="ic cv" data-t="motion" href="#video"><span class="th"><img src="assets/img/poster-5-checks.jpg" alt="Tori Stores: Explainer video" loading="lazy"></span><span class="tx"><i>Client</i><b>Tori Stores</b><span>Explainer video</span></span></a>
 <a class="ic cv" data-t="motion" href="#audits"><span class="th"><img src="assets/img/poster-audit.jpg" alt="Online presence audit: Animated numbers" loading="lazy"></span><span class="tx"><i>My work</i><b>Online presence audit</b><span>Animated numbers</span></span></a>
-<a class="ic cv" data-t="motion" href="#top"><span class="th"><img src="assets/img/poster-intro.jpg" alt="Introduction: Typewriter-caption intro" loading="lazy"></span><span class="tx"><i>My work</i><b>Introduction</b><span>Typewriter-caption intro</span></span></a>
+<a class="ic cv" data-t="motion" href="#top"><span class="th"><img src="assets/img/poster-intro.jpg" alt="Introduction: kinetic-type intro video" loading="lazy"></span><span class="tx"><i>My work</i><b>Introduction</b><span>Kinetic-type intro with music</span></span></a>
 <a class="ic cv" data-t="motion" href="#kudu"><span class="th"><img src="assets/img/kudu/poster.jpg" alt="Kudu Coffee: 15s intro with tune" loading="lazy"></span><span class="tx"><i>Concept</i><b>Kudu Coffee</b><span>15s intro with tune</span></span></a>
 <a class="ic cv" data-t="motion" href="#mwezi"><span class="th"><img src="assets/img/mwezi/poster.jpg" alt="mwezi: 15s intro with tune" loading="lazy"></span><span class="tx"><i>Concept</i><b>mwezi</b><span>15s intro with tune</span></span></a>
 <a class="ic cv" data-t="motion" href="#nthaka"><span class="th"><img src="assets/img/nthaka/poster.jpg" alt="nthaka: 15s intro with tune" loading="lazy"></span><span class="tx"><i>Concept</i><b>nthaka</b><span>15s intro with tune</span></span></a>
 <a class="ic cv" data-t="social" href="#tori"><span class="th"><img src="assets/img/tori-poll.jpg" alt="Tori Stores: Community poll post" loading="lazy"></span><span class="tx"><i>Client</i><b>Tori Stores</b><span>Community poll post</span></span></a>
 <a class="ic cv" data-t="social" href="#mwala"><span class="th"><img src="assets/img/mwala/posts/01-offer.webp" alt="MWALA: Offer post" loading="lazy"></span><span class="tx"><i>Concept</i><b>MWALA</b><span>Offer post</span></span></a>
 <a class="ic cv" data-t="social" href="#mwala"><span class="th"><img src="assets/img/mwala/posts/c1.webp" alt="MWALA: Carousel: roof check" loading="lazy"></span><span class="tx"><i>Concept</i><b>MWALA</b><span>Carousel: roof check</span></span></a>
-  </div></div>
+  </div>
+  <div class="idx-ctl" id="idxCtl">
+    <button type="button" id="idxPrev" aria-label="Previous piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <div class="idx-prog"><div class="bar"><i id="idxBar"></i></div><div class="num" id="idxNum" aria-hidden="true"></div></div>
+    <button type="button" id="idxNext" aria-label="Next piece"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <p class="idx-hint">Swipe, drag, or press ← → on your keyboard</p>
+  </div>
 </section>
 </div>
 
@@ -1057,6 +1091,82 @@ details.orig .shots{margin-top:16px}
   }
   chips.addEventListener('click',function(e){var b=e.target.closest('button');if(b)apply(b.getAttribute('data-f'));});
   apply('all');
+})();
+</script>
+<script>
+/* work carousel: one piece at a time, centre card in focus */
+(function(){
+  var grid=document.getElementById('idxGrid'),chips=document.getElementById('idxChips');
+  var prev=document.getElementById('idxPrev'),next=document.getElementById('idxNext'),bar=document.getElementById('idxBar'),num=document.getElementById('idxNum');
+  if(!grid)return;
+  var rm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur=0,raf=0;
+  function cards(){return Array.prototype.filter.call(grid.children,function(c){return !c.hidden});}
+  function pitch(cs){if(cs.length>1)return cs[1].offsetLeft-cs[0].offsetLeft;return cs.length?cs[0].offsetWidth+22:1;}
+  function centreOf(c){return c.offsetLeft+c.offsetWidth/2-grid.clientWidth/2;}
+  function layout(){
+    raf=0;
+    var cs=cards(),p=pitch(cs),mid=grid.scrollLeft+grid.clientWidth/2,best=0,bd=1e9;
+    cs.forEach(function(c,i){
+      var d=(c.offsetLeft+c.offsetWidth/2-mid)/p,a=Math.min(Math.abs(d),2.2);
+      if(a<bd){bd=a;best=i}
+      if(rm){c.style.transform='';c.style.opacity='';return}
+      var s=1-Math.min(a,1.6)*.11,ry=Math.max(-1,Math.min(1,d))*-15,z=-Math.min(a,1.6)*110;
+      c.style.transform='translateZ('+z.toFixed(1)+'px) rotateY('+ry.toFixed(1)+'deg) scale('+s.toFixed(3)+')';
+      c.style.opacity=(1-Math.min(a,1.5)*.38).toFixed(3);
+    });
+    cs.forEach(function(c,i){c.classList.toggle('on',i===best)});
+    cur=best;
+    var n=cs.length;
+    prev.disabled=best<=0;next.disabled=best>=n-1;
+    bar.style.width=(n?(best+1)/n*100:0)+'%';
+    num.textContent=n?String(best+1).padStart(2,'0')+' / '+String(n).padStart(2,'0'):'';
+  }
+  function queue(){if(!raf)raf=requestAnimationFrame(layout)}
+  function go(i,instant){
+    var cs=cards();if(!cs.length)return;
+    i=Math.max(0,Math.min(cs.length-1,i));
+    grid.scrollTo({left:centreOf(cs[i]),behavior:(instant||rm)?'auto':'smooth'});
+  }
+  grid.addEventListener('scroll',queue,{passive:true});
+  addEventListener('resize',function(){go(cur,true);queue()});
+  prev.addEventListener('click',function(){go(cur-1)});
+  next.addEventListener('click',function(){go(cur+1)});
+  grid.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
+    else if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
+    else if(e.key==='Home'){e.preventDefault();go(0)}
+    else if(e.key==='End'){e.preventDefault();go(1e3)}
+  });
+  /* tabbing onto an off-centre card brings it to the centre */
+  grid.addEventListener('focusin',function(e){var c=e.target.closest&&e.target.closest('.ic');if(c){var i=cards().indexOf(c);if(i>-1&&i!==cur)go(i)}});
+  /* mouse drag (touch uses native swipe) */
+  var down=false,sx=0,sl=0,moved=0,startIdx=0;
+  grid.addEventListener('pointerdown',function(e){
+    if(e.pointerType!=='mouse'||e.button!==0)return;
+    down=true;moved=0;sx=e.clientX;sl=grid.scrollLeft;startIdx=cur;
+  });
+  addEventListener('pointermove',function(e){
+    if(!down)return;var dx=e.clientX-sx;moved=Math.max(moved,Math.abs(dx));
+    if(moved>6){grid.classList.add('drag');grid.scrollLeft=sl-dx}
+  });
+  function release(e){
+    if(!down)return;down=false;
+    var dx=e.clientX-sx;grid.classList.remove('drag');
+    if(moved>6){var t=cur;if(dx<-60)t=startIdx+1;else if(dx>60)t=startIdx-1;else t=startIdx;go(t)}
+  }
+  addEventListener('pointerup',release);addEventListener('pointercancel',release);
+  /* click: side card slides to centre first; centre card opens its story */
+  grid.addEventListener('click',function(e){
+    if(moved>6){e.preventDefault();moved=0;return}
+    var c=e.target.closest('.ic');if(!c)return;
+    var i=cards().indexOf(c);
+    if(i!==cur){e.preventDefault();go(i)}
+  });
+  /* new filter: back to the first card */
+  chips.addEventListener('click',function(){grid.scrollLeft=0;go(0,true);queue()});
+  go(0,true);layout();
+  addEventListener('load',function(){go(cur,true);queue()});
 })();
 </script>
 <a class="audit-fab" id="auditFab" href="https://wa.me/260776920371?text=Hi%20Mulenga%2C%20I%20saw%20your%20portfolio.%20I%27d%20like%20an%20online%20presence%20audit%20for%20my%20business." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg>Book an audit</a>
